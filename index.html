@@ -552,11 +552,6 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--pen); width: 1
 /* 등록부 일시 줄: 항목 사이 간격 유지 */
 .f-info { white-space: pre; }
 
-/* 담당자 이름 */
-.a-me { display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--pencil); margin-left: 8px; padding-left: 12px; border-left: 1px solid var(--rule); }
-.a-me b { color: var(--ink); font-weight: 700; }
-.who-list { max-width: 640px; }
-.who-list .t-person .nm { font-size: 17px; }
 .created-simple { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 @media (max-width: 900px) { .created-simple { grid-template-columns: 1fr; } }
 .links-sec .linkbox { flex-wrap: wrap; }
@@ -596,73 +591,24 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--pen); width: 1
 .dots::after { content: '…'; animation: dots 1.2s steps(4, end) infinite; display: inline-block; width: 1em; text-align: left; overflow: hidden; vertical-align: bottom; }
 @keyframes dots { 0% { width: 0; } 100% { width: 1em; } }
 
-/* 처음 화면 */
+/* 사용 순서 3단계 (연수가 없을 때) */
 .a-main-wide { max-width: 1160px; }
-.welcome { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 56px; align-items: center; padding: 48px 0 28px; }
-.eyebrow { font-size: 14px; font-weight: 700; color: var(--pen); }
-.welcome-title { font-size: 42px; line-height: 1.22; font-weight: 800; letter-spacing: -0.03em; margin-top: 10px; }
-.welcome-lead { font-size: 17px; line-height: 1.65; color: var(--pencil); margin-top: 16px; max-width: 30em; }
 .flow { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
 .flow li { background: var(--paper); border: 1px solid var(--rule-soft); border-radius: 12px; padding: 16px; counter-increment: step; display: flex; flex-direction: column; gap: 10px; }
 .flow .ic { width: 26px; height: 26px; color: var(--pen); flex: none; }
 .flow b { display: block; font-size: 15px; font-weight: 700; }
 .flow b::before { content: counter(step) ". "; color: var(--pen); }
 .flow span { display: block; font-size: 13px; color: var(--pencil); line-height: 1.5; margin-top: 2px; }
-.welcome-card { padding: 30px; }
-.welcome-card h2 { font-size: 19px; font-weight: 700; margin-bottom: 18px; letter-spacing: -0.01em; }
-.action { display: flex; align-items: center; gap: 14px; padding: 20px 22px; border-radius: 12px; border: 1px solid var(--rule); text-decoration: none; color: var(--ink); background: var(--paper); transition: border-color .15s, background-color .15s; }
-.action + .action { margin-top: 10px; }
-.action:hover { border-color: var(--pen); }
-.action-text { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
-.action-text b { font-size: 18px; font-weight: 700; }
-.action-text span { font-size: 14px; color: var(--pencil); }
-.action .ic { width: 22px; height: 22px; color: var(--pencil); flex: none; }
-.action-primary { background: var(--pen); border-color: var(--pen); color: #fff; }
-.action-primary:hover { background: var(--pen-dark); border-color: var(--pen-dark); }
-.action-primary .action-text span, .action-primary .ic { color: rgba(255, 255, 255, .85); }
-.welcome-note { font-size: 13px; color: var(--pencil); margin-top: 18px; line-height: 1.55; padding-top: 16px; border-top: 1px solid var(--rule-soft); }
-@media (max-width: 960px) {
-  .welcome { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 20px 0 8px; }
-  .welcome-title { font-size: 32px; }
-}
 @media (max-width: 600px) {
   .flow { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 22px; }
   .flow li { flex-direction: row; align-items: center; gap: 14px; padding: 12px 14px; }
-  .welcome-card { padding: 20px; }
-  .action { padding: 16px 18px; }
 }
 
-/* 이름 고르기 */
-.who-wrap { max-width: 900px; margin: 0 auto; }
-.who-card { padding: 34px 36px 38px; }
-.who-step { font-size: 14px; color: var(--pen); font-weight: 700; display: flex; gap: 8px; align-items: center; }
-.who-step .num { font-weight: 600; color: var(--pencil); background: var(--desk); border-radius: 999px; padding: 1px 9px; font-size: 12px; }
-.a-pagehead .who-step { margin-bottom: 4px; }
-.who-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; margin-top: 8px; }
-.who-lead { font-size: 16px; color: var(--pencil); margin-top: 8px; line-height: 1.6; }
-.who-label { font-size: 14px; font-weight: 700; color: var(--pencil); margin: 28px 0 10px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--rule); background: var(--paper); font-size: 15px; font-weight: 600; color: var(--ink); transition: border-color .15s, background-color .15s, color .15s; }
-.chip:hover { border-color: var(--pen); color: var(--pen); }
-.chip[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: #fff; }
-.chip-name { font-size: 17px; min-width: 104px; min-height: 52px; }
-.chip-name span { font-size: 13px; color: var(--pencil); font-weight: 500; margin-left: 8px; }
-.chip.is-me { border-color: var(--pen); box-shadow: inset 0 0 0 1px var(--pen); }
-.chip.is-me span { color: var(--pen); }
-.who-names { margin-top: 28px; padding-top: 4px; border-top: 1px solid var(--rule-soft); scroll-margin-top: 12px; }
-.who-names-head { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin: 20px 0 10px; }
-.who-names-head .who-label { margin: 0; }
-.who-search { display: flex; align-items: center; gap: 6px; border: 1px solid var(--rule); border-radius: 10px; padding: 0 10px; height: 40px; background: var(--paper); width: 220px; }
-.who-search .ic { width: 18px; height: 18px; color: var(--faint); flex: none; }
-.who-search input { border: 0; outline: 0; background: transparent; flex: 1; min-width: 0; font-size: 15px; height: 100%; }
-.who-search:focus-within { border-color: var(--pen); box-shadow: 0 0 0 3px var(--pen-tint); }
-.who-hint { font-size: 15px; color: var(--pencil); padding: 6px 0; }
-@media (max-width: 600px) {
-  .who-card { padding: 22px 18px 26px; }
-  .who-title { font-size: 22px; }
-  .who-search { width: 150px; }
-  .chip-name { min-width: 0; }
-}
+/* 찾기 칸 */
+.find-box { display: flex; align-items: center; gap: 6px; border: 1px solid var(--rule); border-radius: 10px; padding: 0 10px; height: 40px; background: var(--paper); width: 220px; }
+.find-box .ic { width: 18px; height: 18px; color: var(--faint); flex: none; }
+.find-box input { border: 0; outline: 0; background: transparent; flex: 1; min-width: 0; font-size: 15px; height: 100%; }
+.find-box:focus-within { border-color: var(--pen); box-shadow: 0 0 0 3px var(--pen-tint); }
 
 /* 연수가 없을 때 */
 .empty-first { padding: 44px 32px; text-align: center; }
@@ -676,16 +622,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--pen); width: 1
 .qr-stage .stage-brand .logo { width: clamp(22px, 2vw, 30px); height: clamp(22px, 2vw, 30px); }
 .masthead span { max-width: none; }
 .is-teacher .masthead span { max-width: 480px; }
-.flow span, .welcome-lead, .who-lead { text-wrap: pretty; }
-.a-pagehead .who-step .num { background: var(--paper); }
-.welcome { grid-template-areas: "intro card" "flow card"; row-gap: 0; }
-.welcome-intro { grid-area: intro; align-self: end; }
-.welcome-flow { grid-area: flow; align-self: start; }
-.welcome-card { grid-area: card; align-self: center; }
-@media (max-width: 960px) {
-  .welcome { grid-template-areas: "intro" "card" "flow"; row-gap: 24px; }
-  .welcome-flow .flow { margin-top: 0; }
-}
+.flow span { text-wrap: pretty; }
 
 /* ================================================================== */
 /* 묶음 QR (교사 화면)                                                    */
@@ -852,6 +789,54 @@ textarea.rp-manual { min-height: 260px; font-size: 14px; white-space: pre; overf
 .bundle-sum li .btn { margin-left: 2px; }
 .rp-of { font-size: 17px; margin-top: 4px; color: var(--ink); }
 @media (max-width: 600px) { textarea.rp-lead { min-height: 108px; } }
+
+/* QR 묶기: 다른 선생님이 연 연수 (v3.4) */
+.lk-who { font-size: 12px; color: var(--pencil); background: var(--desk); border-radius: 999px; padding: 1px 8px; white-space: nowrap; flex: none; }
+.lk-more { padding: 10px 0 4px; border-top: 1px solid var(--rule-soft); margin-top: 4px; }
+.bundle-list li .lk-who { align-self: center; }
+@media (max-width: 600px) {
+  .link-row { flex-wrap: wrap; row-gap: 2px; }
+  .link-row .lk-when { min-width: 0; }
+  .link-row .doc { flex: 1 0 100%; order: 5; padding-left: 28px; }
+}
+
+/* 모든 연수 (v3.5: 이름 고르기 없이 바로) */
+.home-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0 0 20px; }
+.home-find { flex: 1 1 320px; width: auto; height: 44px; }
+.home-owner select { height: 44px; min-width: 200px; }
+.home-sec { margin-bottom: 28px; }
+.home-h { font-size: 16px; font-weight: 700; margin: 0 0 10px; display: flex; gap: 8px; align-items: baseline; }
+.home-h .num { color: var(--pencil); font-weight: 600; font-size: 14px; }
+.tag-today { background: var(--pen); border-color: var(--pen); color: #fff; margin-left: 4px; }
+.home-more { text-align: center; margin: -14px 0 28px; }
+.home-none p { color: var(--pencil); }
+@media (max-width: 600px) { .home-owner, .home-owner select { width: 100%; } }
+
+/* 담당자 고르기 */
+.owner-pick { position: relative; }
+.owner-list { position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 4px); max-height: 288px; overflow: auto; margin: 0; padding: 4px;
+  list-style: none; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius-ctl); box-shadow: 0 12px 32px rgba(27, 33, 48, .16); }
+.owner-list li { display: flex; align-items: baseline; gap: 8px; padding: 9px 10px; border-radius: 6px; cursor: pointer; font-size: 15px; }
+.owner-list li b { font-weight: 600; }
+.owner-list li span { font-size: 13px; color: var(--pencil); }
+.owner-list li[aria-selected="true"], .owner-list li:not(.ow-none):hover { background: var(--pen-tint); }
+.owner-list .ow-none { color: var(--pencil); cursor: default; }
+.home-sec .c-when { width: 178px; white-space: nowrap; }
+.home-sec .c-who { width: 170px; }
+.home-sec .c-place { width: 150px; }
+.home-sec .c-sign { width: 110px; }
+/* 휴대폰: 줄마다 작은 카드 (날짜 → 연수명 → 담당자 · 장소 · 서명) */
+@media (max-width: 600px) {
+  .home-sec .ledger thead { display: none; }
+  .home-sec .ledger, .home-sec .ledger tbody, .home-sec .ledger tr, .home-sec .ledger td { display: block; width: auto; }
+  .home-sec .ledger tr.clickable { padding: 12px 14px; border-top: 1px solid var(--rule-soft); }
+  .home-sec .ledger tr.clickable td { padding: 0; border: 0; background: none; }
+  .home-sec .c-when { font-size: 13px; color: var(--pencil); }
+  .home-sec .c-title { margin: 3px 0 5px; font-size: 16px; }
+  .home-sec .c-who, .home-sec .c-place, .home-sec .c-sign { display: inline !important; font-size: 13px; color: var(--pencil); }
+  .home-sec .c-place:empty { display: none !important; }
+  .home-sec .c-who::after, .home-sec .c-place::after { content: ' · '; }
+}
 
 </style>
 <script src="config.js"></script>
@@ -3917,7 +3902,7 @@ var qrcode = function() {
       info.records = load().records.filter(function (r) { return r.sid === s.id; })
         .map(function (r) { return { pid: r.pid, signed: r.signed, method: r.method, note: r.note }; });
       info.groupSessions = s.group ? groupList(s.group).map(function (x) {
-        return { id: x.id, title: x.title, date: x.date, start: x.start, end: x.end, pids: x.people.map(function (p) { return p.id; }) };
+        return { id: x.id, title: x.title, date: x.date, start: x.start, end: x.end, ownerId: x.ownerId, manager: x.manager, pids: x.people.map(function (p) { return p.id; }) };
       }) : [];
       info.report = s.report || {};
       return info;
@@ -4016,8 +4001,7 @@ var qrcode = function() {
       'auth.check': function (q) { return { master: isMaster(q), staff: isStaff(q), school: CFG.school }; },
       'sessions.list': function (q) {
         needStaff(q);
-        var m = isMaster(q), owner = String(q.owner || ''), counts = {};
-        if (!m && !owner) fail('담당자 이름을 먼저 골라 주세요.', 'BAD_INPUT');
+        var owner = String(q.owner || ''), counts = {};   // 담당자 화면도 모든 연수 (v3.5)
         load().records.forEach(function (r) { if (r.signed) counts[r.sid] = (counts[r.sid] || 0) + 1; });
         return load().sessions.filter(function (s) { return !owner || s.ownerId === owner; })
           .map(function (s) { var i = admInfo(s); i.signed = counts[s.id] || 0; return i; })
@@ -4051,8 +4035,7 @@ var qrcode = function() {
         if (q.session.ownerId && q.session.ownerId !== s.ownerId) {
           var own = staffById(q.session.ownerId);
           if (!own) fail('담당자를 다시 골라 주세요.', 'BAD_INPUT');
-          s.ownerId = own.id; s.manager = own.dept + ' ' + own.name;
-          var old = s.group; s.group = ''; tidy(old, s.id);
+          s.ownerId = own.id; s.manager = own.dept + ' ' + own.name;   // 묶음은 그대로
         }
         save(); return admInfo(s);
       },
@@ -4119,13 +4102,11 @@ var qrcode = function() {
       'sessions.link': function (q) {
         needStaff(q); var s = find(q.id), all = load().sessions, gid = s.group;
         if (q.dissolve) { if (gid) all.forEach(function (x) { if (x.group === gid) x.group = ''; }); save(); return detail(s); }
-        if (!s.ownerId) fail('담당자가 정해지지 않은 연수는 묶을 수 없습니다. [연수 수정]에서 담당자를 먼저 정해 주세요.', 'BAD_INPUT');
         var want = [], seen = {}; seen[s.id] = 1;
         (q.ids || []).forEach(function (id) {
           if (seen[id]) return; seen[id] = 1;
           var x = all.filter(function (y) { return y.id === id; })[0];
           if (!x) fail('고른 연수 중 지워진 연수가 있습니다. 화면을 새로 고친 뒤 다시 골라 주세요.', 'NOT_FOUND');
-          if (x.ownerId !== s.ownerId) fail('같은 담당자의 연수끼리만 묶을 수 있습니다.', 'BAD_INPUT');
           want.push(x);
         });
         function tidyAll(g) { var rest = all.filter(function (x) { return x.group === g; }); if (rest.length === 1) rest[0].group = ''; }
@@ -4137,6 +4118,12 @@ var qrcode = function() {
         [s].concat(want).forEach(function (x) { if (x.group === gid) return; if (x.group) olds[x.group] = 1; x.group = gid; });
         Object.keys(olds).forEach(tidyAll);
         save(); return detail(s);
+      },
+      'sessions.peers': function (q) {
+        needStaff(q);
+        return load().sessions.map(function (x) {
+          return { id: x.id, title: x.title, date: x.date, start: x.start || '', end: x.end || '', ownerId: x.ownerId || '', manager: x.manager || '', group: x.group || '' };
+        }).sort(function (a, b) { return (b.date + (b.start || '')).localeCompare(a.date + (a.start || '')); });
       },
       'sessions.report': function (q) {
         needStaff(q); var s = find(q.id);
@@ -4680,14 +4667,11 @@ var qrcode = function() {
     if (hash === 'admin-masterkey') return showMasterKey();
     if (!Auth.master() && !Auth.staff()) return showNoAccess();
     var m;
-    if (hash === 'admin-who') return showWho('mine');
-    if (hash === 'admin-who-new') return showWho('new');
-    if (hash === 'admin') return isMaster() || Auth.me() ? showHome() : showWelcome();
-    if (hash === 'admin-new') {
-      if (isMaster() || Auth.me()) return showEditor(null, false);
-      location.replace('#admin-who-new');   // 누가 여는 연수인지 먼저
-      return;
-    }
+    // v3.5: 이름 고르기 단계 없음. 예전 주소(#admin-who, #admin-who-new)는 목록·새 연수로 보냅니다.
+    if (hash === 'admin-who') { location.replace('#admin'); return; }
+    if (hash === 'admin-who-new') { location.replace('#admin-new'); return; }
+    if (hash === 'admin') return showHome();
+    if (hash === 'admin-new') return showEditor(null, false);
     if ((m = hash.match(/^admin-edit-(\w+)$/))) return showEditor(m[1], false);
     if ((m = hash.match(/^admin-copy-(\w+)$/))) return showEditor(m[1], true);
     if ((m = hash.match(/^admin-s-(\w+)$/))) return showBoard(m[1]);
@@ -4709,14 +4693,12 @@ var qrcode = function() {
   }
 
   function frame(inner, nav, opts) {
-    var master = isMaster(), me = Auth.me();
+    var master = isMaster();
     function link(href, label, key) { return '<a href="' + href + '"' + (nav === key ? ' aria-current="page"' : '') + '>' + label + '</a>'; }
-    var right;
-    if (master) right = '<nav class="a-nav" aria-label="총괄 메뉴"><span class="a-role">총괄</span>' +
-      link('#admin', '모든 연수', 'list') + link('#admin-staff', '교직원 명단', 'staff') + link('#admin-links', '링크 관리', 'links') + '</nav>';
-    else if (me) right = '<nav class="a-nav" aria-label="담당자 메뉴">' + link('#admin', '내 연수', 'list') +
-      '<span class="a-me"><b>' + esc(meText(me)) + '</b> 선생님<a href="#admin-who">이름 바꾸기</a></span></nav>';
-    else right = '<div class="a-nav"><span class="a-role">연수 담당자</span></div>';
+    var right = master
+      ? '<nav class="a-nav" aria-label="총괄 메뉴"><span class="a-role">총괄</span>' +
+        link('#admin', '모든 연수', 'list') + link('#admin-staff', '교직원 명단', 'staff') + link('#admin-links', '링크 관리', 'links') + '</nav>'
+      : '<nav class="a-nav" aria-label="담당자 메뉴"><span class="a-role">연수 담당자</span>' + link('#admin', '모든 연수', 'list') + '</nav>';
     app.innerHTML = Y.demoBar(master ? 'master' : 'staff') + brandBar(right) +
       '<main class="a-main' + (opts && opts.wide ? ' a-main-wide' : '') + '">' + inner + '</main>' + Y.credit();
   }
@@ -4754,7 +4736,7 @@ var qrcode = function() {
       return;
     }
     frame('<div class="sheet sheet-pad" style="max-width:640px"><h1 class="sheet-title">이 화면을 열 수 없습니다</h1><p class="a-sub">' + esc(e.message) + '</p>' +
-      '<p style="margin-top:16px"><a class="btn btn-secondary" href="#admin">' + (isMaster() ? '모든 연수' : '내 연수') + '로</a></p></div>', 'list');
+      '<p style="margin-top:16px"><a class="btn btn-secondary" href="#admin">모든 연수로</a></p></div>', 'list');
   }
 
   async function guard(fn) {
@@ -4782,130 +4764,91 @@ var qrcode = function() {
   /* ================================================================ */
   function showNoAccess() {
     simple('<h1 class="a-h1">담당자 바로가기로 열어 주세요</h1>' +
-      '<p class="a-sub" style="margin-top:8px">교직원 메신저 공지에 있는 <b>연수 담당자 바로가기</b>(파일 또는 링크)로 들어오면, 연수를 만들고 내가 연 연수를 볼 수 있습니다.</p>' +
+      '<p class="a-sub" style="margin-top:8px">교직원 메신저 공지에 있는 <b>연수 담당자 바로가기</b>(파일 또는 링크)로 들어오면, 연수를 만들고 서명 현황을 볼 수 있습니다.</p>' +
       '<p style="margin-top:22px"><a class="btn btn-quiet btn-small" href="#admin-masterkey" style="margin-left:-8px">총괄 열쇠로 들어가기</a></p>');
   }
 
   /* ================================================================ */
-  /* 처음 화면: 무엇을 할지 먼저 고릅니다                                  */
+  /* 모든 연수: 오늘·다가오는 연수 → 지난 연수. 연수명·담당자로 찾기         */
+  /* (v3.5: 총괄과 담당자가 같은 목록을 봅니다. 이름 고르기 단계 없음)         */
   /* ================================================================ */
-  function showWelcome() {
-    frame('<section class="welcome">' +
-      '<div class="welcome-intro"><p class="eyebrow">연수 담당자 화면</p>' +
-      '<h1 class="welcome-title">연수 출석,<br>종이 대신 QR로</h1>' +
-      '<p class="welcome-lead">연수를 만들면 QR이 생기고, 선생님들이 휴대폰으로 서명하면 등록부가 저절로 채워집니다.</p></div>' +
-      '<div class="welcome-flow">' + Y.flowSteps() + '</div>' +
-      '<div class="sheet welcome-card"><h2>무엇을 하시겠어요?</h2>' +
-      action('#admin-who-new', '새 연수 만들기', '연수를 열고 서명용 QR 받기', true) +
-      action('#admin-who', '내가 연 연수 보기', '서명 현황 확인, 등록부 인쇄') +
-      '<p class="welcome-note">출석 서명하는 곳이 아닙니다. 연수에 참석하는 선생님은 연수 장소의 QR로 서명합니다.</p></div>' +
-      '</section>', '', { wide: true });
-  }
-
-  function action(href, title, sub, primary) {
-    return '<a class="action' + (primary ? ' action-primary' : '') + '" href="' + href + '"><span class="action-text"><b>' + title + '</b>' +
-      '<span>' + sub + '</span></span>' + Y.icon('arrow-right') + '</a>';
-  }
-
-  /* ================================================================ */
-  /* 이름 고르기: 교과 칩 → 이름 칩 (교과는 묶지 않고 모두 따로)              */
-  /* ================================================================ */
-  async function showWho(mode) {
-    loadingFrame('list');
-    var list;
-    try { list = await staffList(); } catch (e) { return errorFrame(e, function () { showWho(mode); }, 'list'); }
-    var isNew = mode === 'new', me = Auth.me();
-    var depts = [], seen = {};
-    list.forEach(function (p) { var d = p.dept || '기타'; if (!seen[d]) { seen[d] = true; depts.push(d); } });
-    var cur = me && seen[me.dept || '기타'] ? (me.dept || '기타') : null, q = '';
-    frame('<div class="who-wrap"><a class="a-back" href="#admin">‹ 처음 화면</a>' +
-      '<section class="sheet who-card">' +
-      '<p class="who-step">' + (isNew ? '새 연수 만들기 <span class="num">1 / 2</span>' : '내가 연 연수 보기') + '</p>' +
-      '<h1 class="who-title">' + (isNew ? '연수를 여는 선생님은 누구신가요?' : '어느 선생님이 연 연수를 볼까요?') + '</h1>' +
-      '<p class="who-lead">' + (isNew
-        ? '본인의 교과와 이름을 고르세요. 고른 이름이 이 연수의 담당자가 됩니다.'
-        : '본인의 교과와 이름을 고르세요. 그 이름으로 연 연수를 모두 보여 드립니다.') + '</p>' +
-      '<p class="who-label" id="wd-l">교과/업무</p><div class="chips" id="wd" role="group" aria-labelledby="wd-l"></div>' +
-      '<div class="who-names"><div class="who-names-head"><p class="who-label" id="wn-l">이름</p>' +
-      '<label class="who-search">' + Y.icon('search') + '<span class="sr-only">이름으로 찾기</span>' +
-      '<input id="wq" type="search" autocomplete="off" placeholder="이름으로 찾기"></label></div>' +
-      '<div class="chips" id="wn" role="group" aria-labelledby="wn-l" aria-live="polite"></div></div>' +
-      '</section></div>', 'list');
-
-    function drawDepts() {
-      app.querySelector('#wd').innerHTML = depts.map(function (d) {
-        return '<button type="button" class="chip" data-dept="' + esc(d) + '" aria-pressed="' + (!q && cur === d) + '">' + esc(d) + '</button>';
-      }).join('');
-    }
-    function drawNames() {
-      var box = app.querySelector('#wn'), rows;
-      if (q) rows = list.filter(function (p) { return Y.matchPerson(q, p); });
-      else if (cur) rows = list.filter(function (p) { return (p.dept || '기타') === cur; });
-      else { box.innerHTML = '<p class="who-hint">위에서 교과/업무를 먼저 고르세요.</p>'; return; }
-      box.innerHTML = rows.map(function (p) {
-        var mine = me && me.id === p.id;
-        return '<button type="button" class="chip chip-name' + (mine ? ' is-me' : '') + '" data-id="' + esc(p.id) + '">' + esc(p.name) +
-          (q ? '<span>' + esc(p.dept) + '</span>' : '') + (mine ? '<span>지금 선택</span>' : '') + '</button>';
-      }).join('') || '<p class="who-hint">맞는 이름이 없습니다. 명단에 이름이 없다면 총괄 담당자에게 말씀해 주세요.</p>';
-    }
-    app.querySelector('#wd').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-dept]');
-      if (!b) return;
-      cur = b.getAttribute('data-dept'); q = ''; app.querySelector('#wq').value = '';
-      drawDepts(); drawNames();
-      var first = app.querySelector('#wn .chip');
-      if (first && window.innerWidth < 700) app.querySelector('.who-names').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-    app.querySelector('#wq').addEventListener('input', function (e) { q = e.target.value.trim(); drawDepts(); drawNames(); });
-    app.querySelector('#wn').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-id]');
-      if (!b) return;
-      var p = list.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0];
-      if (!p) return;
-      Auth.set('me', { id: p.id, dept: p.dept, name: p.name });
-      if (isNew) { A.fromPicker = true; location.hash = '#admin-new'; }
-      else location.hash = '#admin';
-    });
-    drawDepts(); drawNames();
-  }
-
-  /* ================================================================ */
-  /* 내 연수 / 모든 연수                                                 */
-  /* ================================================================ */
+  var PAST_SHOWN = 12;
   async function showHome() {
     loadingFrame('list');
-    var master = isMaster(), me = Auth.me(), list;
+    var master = isMaster(), list;
     await A.chain;   // 아직 저장 중인 변경이 있으면 끝난 뒤에 읽습니다
-    try { list = await Api.call('sessions.list', master ? {} : { owner: me.id }); }
+    try { list = await Api.call('sessions.list', {}); }
     catch (e) { return errorFrame(e, showHome, 'list'); }
-    var rows = '', lastMonth = '', cols = master ? 5 : 4;
-    list.forEach(function (s) {
-      var mo = fmt.month(s.date);
-      if (mo !== lastMonth) { rows += '<tr class="ledger-head-month"><td colspan="' + cols + '">' + esc(mo) + '</td></tr>'; lastMonth = mo; }
-      rows += '<tr class="clickable" data-go="#admin-s-' + esc(s.id) + '">' +
-        '<td class="num" style="width:130px">' + esc(fmt.day(s.date)) + (s.start ? ' <span class="muted">' + esc(s.start) + '</span>' : '') + '</td>' +
-        '<td><a href="#admin-s-' + esc(s.id) + '" class="row-link">' + esc(s.title) + '</a>' +
-        (s.group ? ' <span class="tag tag-bundle" title="QR 하나로 서명받는 연수">묶음</span>' : '') + '</td>' +
-        (master ? '<td style="width:170px">' + (s.manager ? esc(s.manager) : '<span class="muted">정하지 않음</span>') + '</td>' : '') +
-        '<td style="width:150px">' + esc(s.place) + '</td>' +
-        '<td class="num" style="width:110px">' + s.signed + ' / ' + s.total + '명</td></tr>';
-    });
-    var head = '<div class="a-pagehead"><div class="grow"><h1 class="a-h1">' + (master ? '모든 연수' : '내 연수') + '</h1>' +
-      '<p class="a-sub">' + (master ? '학교의 모든 연수입니다. 연수를 누르면 현황을 볼 수 있습니다.' : esc(meText(me)) + ' 선생님이 담당한 연수입니다.') + '</p></div>' +
+    var today = Y.ymd(new Date());
+    var head = '<div class="a-pagehead"><div class="grow"><h1 class="a-h1">모든 연수</h1>' +
+      '<p class="a-sub">' + (master ? '학교의 모든 연수입니다. 연수를 누르면 현황을 볼 수 있습니다.'
+        : '연수를 만들고 서명 현황을 보는 담당자 화면입니다. 출석 서명은 연수 장소의 QR로 합니다.') + '</p></div>' +
       (list.length ? '<div class="a-actions"><a class="btn btn-primary" href="#admin-new">새 연수 만들기</a></div>' : '') + '</div>';
-    var body = list.length
-      ? '<div class="sheet table-scroll"><table class="ledger"><thead><tr><th>날짜</th><th>연수명</th>' + (master ? '<th>담당자</th>' : '') +
-        '<th>장소</th><th>서명</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-      : '<section class="sheet empty-first"><h2>' + (master ? '아직 만든 연수가 없습니다' : '첫 연수를 만들어 보세요') + '</h2>' +
+    if (!list.length) {
+      frame(head + '<section class="sheet empty-first"><h2>첫 연수를 만들어 보세요</h2>' +
         '<p>연수명과 날짜만 넣으면 서명용 QR이 바로 만들어집니다.</p>' + Y.flowSteps() +
-        '<a class="btn btn-primary btn-large" href="#admin-new">새 연수 만들기</a></section>';
-    frame(head + body, 'list');
-    var tb = app.querySelector('tbody');
-    if (tb) tb.addEventListener('click', function (e) {
+        '<a class="btn btn-primary btn-large" href="#admin-new">새 연수 만들기</a></section>', 'list');
+      return;
+    }
+    var owners = [], seen = {};
+    list.forEach(function (x) { if (x.ownerId && !seen[x.ownerId]) { seen[x.ownerId] = true; owners.push({ id: x.ownerId, label: x.manager || '' }); } });
+    owners.sort(function (a, b) { return a.label.localeCompare(b.label, 'ko'); });
+    frame(head + '<div class="home-tools">' +
+      '<label class="find-box home-find">' + Y.icon('search') + '<span class="sr-only">연수명이나 담당자로 찾기</span>' +
+      '<input id="hq" type="search" autocomplete="off" placeholder="연수명이나 담당자로 찾기 (초성도 됩니다)"></label>' +
+      '<label class="home-owner"><span class="sr-only">담당자로 거르기</span><select id="ho" class="input"><option value="">담당자 전체</option>' +
+      owners.map(function (o) { return '<option value="' + esc(o.id) + '">' + esc(o.label) + '</option>'; }).join('') + '</select></label></div>' +
+      '<div id="home-list"></div>', 'list');
+
+    var q = '', who = '', allPast = false;
+    function hit(x) {
+      if (who && x.ownerId !== who) return false;
+      return !q || Y.matchPerson(q, { name: x.title }) || Y.matchPerson(q, { name: x.manager || '' });
+    }
+    function row(x) {
+      var now = x.date === today;
+      return '<tr class="clickable' + (now ? ' is-today' : '') + '" data-go="#admin-s-' + esc(x.id) + '">' +
+        '<td class="num c-when">' + esc(fmt.day(x.date)) + (x.start ? ' <span class="muted">' + esc(x.start) + '</span>' : '') +
+        (now ? ' <span class="tag tag-today">오늘</span>' : '') + '</td>' +
+        '<td class="c-title"><a href="#admin-s-' + esc(x.id) + '" class="row-link">' + esc(x.title) + '</a>' +
+        (x.group ? ' <span class="tag tag-bundle" title="QR 하나로 서명받는 연수">묶음</span>' : '') + '</td>' +
+        '<td class="c-who">' + (x.manager ? esc(x.manager) : '<span class="muted">담당자 없음</span>') + '</td>' +
+        '<td class="c-place">' + esc(x.place) + '</td>' +
+        '<td class="num c-sign">' + x.signed + ' / ' + x.total + '명</td></tr>';
+    }
+    function section(id, title, xs, total) {
+      var rows = '', last = '';
+      xs.forEach(function (x) {
+        var mo = fmt.month(x.date);
+        if (mo !== last) { rows += '<tr class="ledger-head-month"><td colspan="5">' + esc(mo) + '</td></tr>'; last = mo; }
+        rows += row(x);
+      });
+      return '<section class="home-sec" id="' + id + '" aria-labelledby="' + id + '-h"><h2 class="home-h" id="' + id + '-h">' + title + ' <span class="num">' + total + '</span></h2>' +
+        '<div class="sheet table-scroll"><table class="ledger"><thead><tr><th>날짜</th><th>연수명</th><th>담당자</th><th>장소</th><th>서명</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div></section>';
+    }
+    function draw() {
+      var hits = list.filter(hit);
+      var up = hits.filter(function (x) { return x.date >= today; })
+        .sort(function (a, b) { return (a.date + (a.start || '99')).localeCompare(b.date + (b.start || '99')); });
+      var past = hits.filter(function (x) { return x.date < today; });   // 서버가 최근 것부터 줍니다
+      var shown = q || who || allPast ? past : past.slice(0, PAST_SHOWN);
+      app.querySelector('#home-list').innerHTML =
+        (up.length ? section('home-up', '오늘·다가오는 연수', up, up.length) : '') +
+        (past.length ? section('home-past', '지난 연수', shown, past.length) +
+          (shown.length < past.length ? '<p class="home-more"><button type="button" class="btn btn-quiet" data-act="more-past">지난 연수 ' + (past.length - shown.length) + '개 더 보기</button></p>' : '') : '') +
+        (hits.length ? '' : '<div class="sheet sheet-pad home-none"><p>찾는 연수가 없습니다. 연수명의 다른 낱말이나 담당자 이름으로 찾아 보세요.</p></div>');
+    }
+    var box = app.querySelector('#home-list');
+    box.addEventListener('click', function (e) {
+      if (e.target.closest('[data-act="more-past"]')) { allPast = true; draw(); return; }
       if (e.target.closest('a')) return;
       var tr = e.target.closest('[data-go]');
       if (tr) location.hash = tr.getAttribute('data-go');
     });
+    app.querySelector('#hq').addEventListener('input', function (e) { q = e.target.value.trim(); draw(); });
+    app.querySelector('#ho').addEventListener('change', function (e) { who = e.target.value; draw(); });
+    draw();
   }
 
   /* ================================================================ */
@@ -4921,7 +4864,6 @@ var qrcode = function() {
       s = got[0]; staff = got[1];
     } catch (e) { return errorFrame(e, function () { showEditor(id, copy); }, 'list'); }
 
-    var me = Auth.me();
     var pool = creating ? staff.filter(function (p) { return p.active; }) : [];
     var sel = {};
     if (creating) {
@@ -4931,8 +4873,7 @@ var qrcode = function() {
     }
     var allMode = !creating || pool.every(function (p) { return sel[p.id]; });
     var today = Y.ymd(new Date());
-    var ownerId = s && !copy ? s.ownerId : (me ? me.id : (s ? s.ownerId : ''));
-    var ownerKnown = staff.some(function (p) { return p.id === ownerId; });
+    var ownerId = s ? s.ownerId : '';   // 새 연수는 비워 두고 꼭 고르게, 수정·같은 내용으로 새 연수는 그대로
     var d = {
       title: s ? s.title : '', date: s && !copy ? s.date : today, start: s ? s.start : '', end: s ? s.end : '',
       place: s ? s.place : '', hours: s ? s.hours : '', docTitle: s ? s.docTitle : '전체 교직원 등록부'
@@ -4946,15 +4887,9 @@ var qrcode = function() {
     var rDone = s && !copy ? Y.completion(s.people, s.records).text : '';
     var heading = !creating ? '연수 수정' : copy ? '같은 내용으로 새 연수' : '새 연수 만들기';
     var backHref = !creating ? '#admin-s-' + esc(id) : '#admin';
-    var ownerOptions = (ownerKnown ? '' : '<option value="">담당자를 고르세요</option>') + staff.map(function (p) {
-      return '<option value="' + esc(p.id) + '"' + (p.id === ownerId ? ' selected' : '') + '>' + esc(meText(p)) + '</option>';
-    }).join('');
-
-    var fromPicker = A.fromPicker && creating && !copy; A.fromPicker = false;
-    if (fromPicker) backHref = '#admin-who-new';
-    frame('<a class="a-back" href="' + backHref + '">‹ ' + (fromPicker ? '이름 다시 고르기' : !creating ? '연수 현황' : (isMaster() ? '모든 연수' : '내 연수')) + '</a>' +
-      '<div class="a-pagehead"><div class="grow">' + (fromPicker ? '<p class="who-step">새 연수 만들기 <span class="num">2 / 2</span></p>' : '') +
-      '<h1 class="a-h1">' + (fromPicker ? '연수 정보를 입력하세요' : heading) + '</h1>' +
+    frame('<a class="a-back" href="' + backHref + '">‹ ' + (!creating ? '연수 현황' : '모든 연수') + '</a>' +
+      '<div class="a-pagehead"><div class="grow">' +
+      '<h1 class="a-h1">' + heading + '</h1>' +
       '<p class="a-sub">입력하는 내용이 오른쪽 등록부에 그대로 들어갑니다. 저장하면 바로 QR로 서명을 받을 수 있습니다.</p></div></div>' +
       '<div class="editor"><form class="sheet sheet-pad form-grid" novalidate>' +
       field('title', '연수명', '<input id="f-title" class="input" maxlength="120" required value="' + esc(d.title) + '" placeholder="예: 2026 교직원 성희롱·성폭력 예방교육">') +
@@ -4963,8 +4898,8 @@ var qrcode = function() {
       field('end', '끝 (선택)', '<input id="f-end" class="input" type="time" value="' + esc(d.end) + '">') + '</div>' +
       '<div class="row-2">' + field('place', '장소 (선택)', '<input id="f-place" class="input" maxlength="60" value="' + esc(d.place) + '" placeholder="예: 시청각실">') +
       field('hours', '이수시간 (선택)', '<div class="inline-num"><input id="f-hours" class="input" inputmode="decimal" value="' + esc(d.hours) + '" style="width:96px"> 시간</div>') + '</div>' +
-      '<div class="row-2">' + field('owner', '담당자', '<select id="f-owner" class="input">' + ownerOptions + '</select>',
-        '이 선생님의 ‘내 연수’에 나옵니다.' + (s && !copy && s.group ? ' 담당자를 바꾸면 QR 묶음에서 빠집니다.' : '')) +
+      '<div class="row-2">' + field('owner-q', '담당자', ownerPicker(staff, ownerId),
+        '연수를 여는 선생님입니다. 목록에서 누구 연수인지 보입니다.') +
       field('doctitle', '등록부 제목', '<input id="f-doctitle" class="input" maxlength="60" value="' + esc(d.docTitle) + '">') + '</div>' +
       (creating
         ? '<div class="field"><span class="field-label">대상자</span><div class="radio-line">' +
@@ -5088,6 +5023,7 @@ var qrcode = function() {
       });
     });
     if (creating && !allMode) renderPicker();
+    wireOwnerPicker(app, staff);
     update();
 
     form.addEventListener('submit', async function (e) {
@@ -5099,7 +5035,7 @@ var qrcode = function() {
       if (!val('title')) return bad('연수명을 입력해 주세요.', 'title');
       if (!val('date')) return bad('날짜를 입력해 주세요.', 'date');
       if (val('start') && val('end') && val('end') <= val('start')) return bad('끝나는 시각이 시작 시각보다 늦어야 합니다.', 'end');
-      if (!val('owner')) return bad('담당자를 골라 주세요.', 'owner');
+      if (!val('owner')) return bad('담당자를 골라 주세요. 이름이나 초성을 넣고 목록에서 고르면 됩니다.', 'owner-q');
       var ps = picked();
       if (creating && !ps.length) return bad('대상자를 한 명 이상 골라 주세요.');
       var body = { title: val('title'), date: val('date'), start: val('start'), end: val('end'), place: val('place'),
@@ -5121,6 +5057,72 @@ var qrcode = function() {
         if (/^AUTH/.test(ex.code || '')) return authFrame(ex);
         bad(ex.message);
       }
+    });
+  }
+
+  /* ---------- 담당자 고르기: 이름·초성·교과로 찾아서 고름 ---------- */
+  function ownerPicker(staff, ownerId) {
+    var cur = staff.filter(function (p) { return p.id === ownerId; })[0];
+    return '<div class="owner-pick"><input id="f-owner-q" class="input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="owner-list"' +
+      ' autocomplete="off" spellcheck="false" value="' + (cur ? esc(meText(cur)) : '') + '" placeholder="이름으로 찾기 (예: 홍길동, ㅎㄱㄷ)">' +
+      '<input type="hidden" id="f-owner" value="' + (cur ? esc(cur.id) : '') + '">' +
+      '<ul class="owner-list" id="owner-list" role="listbox" aria-label="담당자" hidden></ul></div>';
+  }
+  function wireOwnerPicker(root, staff) {
+    var q = root.querySelector('#f-owner-q'), hid = root.querySelector('#f-owner'), ul = root.querySelector('#owner-list');
+    var hits = [], active = -1;
+    function chosen() { return staff.filter(function (p) { return p.id === hid.value; })[0]; }
+    function choices() { var c = chosen(); return staff.filter(function (p) { return p.active || (c && p.id === c.id); }); }
+    function draw() {
+      ul.innerHTML = hits.length ? hits.map(function (p, i) {
+        return '<li role="option" id="ow-' + i + '" data-i="' + i + '" aria-selected="' + (i === active) + '"><b>' + esc(p.name) + '</b><span>' + esc(p.dept) + '</span></li>';
+      }).join('') : '<li class="ow-none" aria-disabled="true">맞는 이름이 없습니다</li>';
+      q.setAttribute('aria-activedescendant', active >= 0 ? 'ow-' + active : '');
+      var on = ul.querySelector('[aria-selected="true"]');
+      if (on) on.scrollIntoView({ block: 'nearest' });
+    }
+    function open() {
+      var c = chosen(), text = q.value.trim();
+      if (c && text === meText(c)) text = '';   // 고른 이름이 그대로면 전체 목록
+      hits = choices().filter(function (p) { return Y.matchPerson(text, p); });
+      active = c ? hits.indexOf(c) : -1;
+      if (text && active < 0 && hits.length) active = 0;
+      ul.hidden = false; q.setAttribute('aria-expanded', 'true');
+      draw();
+    }
+    function close() { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); }
+    function pick(p) { hid.value = p.id; q.value = meText(p); close(); }
+    function settle() {   // 목록에서 고르지 않고 나간 경우
+      var c = chosen(), text = q.value.trim();
+      if (c && text === meText(c)) return;
+      var exact = choices().filter(function (p) { return text && (p.name === text || meText(p) === text); });
+      var list = choices().filter(function (p) { return text && Y.matchPerson(text, p); });
+      if (exact.length === 1) pick(exact[0]);
+      else if (list.length === 1) pick(list[0]);
+      else if (!text) { hid.value = ''; }
+      else q.value = c ? meText(c) : '';
+    }
+    q.addEventListener('focus', function () { q.select(); open(); });
+    q.addEventListener('click', function () { if (ul.hidden) open(); });
+    q.addEventListener('input', function () { open(); });
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (ul.hidden) return open();
+        if (!hits.length) return;
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+        draw();
+      } else if (e.key === 'Enter') {
+        if (!ul.hidden) { e.preventDefault(); if (active >= 0 && hits[active]) pick(hits[active]); else settle(); close(); }
+      } else if (e.key === 'Escape') {
+        if (!ul.hidden) { e.preventDefault(); e.stopPropagation(); var c = chosen(); q.value = c ? meText(c) : ''; close(); }
+      } else if (e.key === 'Tab') { settle(); close(); }
+    });
+    q.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== q) { settle(); close(); } }, 0); });
+    ul.addEventListener('mousedown', function (e) {
+      e.preventDefault();   // 입력칸에서 초점이 빠지지 않게
+      var li = e.target.closest('[data-i]');
+      if (li) pick(hits[+li.getAttribute('data-i')]);
     });
   }
 
@@ -5183,7 +5185,8 @@ var qrcode = function() {
         var w = esc(bundleWhen(x, true));
         return x.id === s.id
           ? '<li class="is-current"><span class="num">' + w + '</span><b class="doc">' + esc(x.title) + '</b><span class="tag">지금 보는 연수</span></li>'
-          : '<li><span class="num">' + w + '</span><a class="doc" href="#admin-s-' + esc(x.id) + '">' + esc(x.title) + '</a></li>';
+          : '<li><span class="num">' + w + '</span><a class="doc" href="#admin-s-' + esc(x.id) + '">' + esc(x.title) + '</a>' +
+            (x.ownerId !== s.ownerId && x.manager ? '<span class="lk-who">담당 ' + esc(x.manager) + '</span>' : '') + '</li>';
       }).join('') + '</ol>' + (sameDay ? '' : '') + '</div>' +
       '<div class="bundle-actions"><a class="btn btn-secondary" href="#admin-groster-' + esc(s.id) + '">묶음 등록부 한 번에 인쇄</a>' +
       '<button type="button" class="btn btn-quiet" data-act="link">묶음 고치기</button></div></section>';
@@ -5193,7 +5196,7 @@ var qrcode = function() {
     var s = A.board.s;
     var created = A.created === s.id;
     var gs = bundleOf(s);
-    frame('<a class="a-back" href="#admin">‹ ' + (isMaster() ? '모든 연수' : '내 연수') + '</a>' +
+    frame('<a class="a-back" href="#admin">‹ 모든 연수</a>' +
       '<div class="a-pagehead"><div class="grow"><h1 class="a-h1 a-h1-doc doc">' + esc(s.title) + '</h1>' +
       '<div class="a-meta num" id="meta"></div></div>' +
       '<div class="a-actions"><button type="button" class="btn btn-secondary" data-act="qr-print">' + (gs ? '묶음 QR 인쇄' : 'QR 인쇄') + '</button>' +
@@ -5226,15 +5229,14 @@ var qrcode = function() {
     if (created && !gs) suggestBundle(s);
   }
 
-  // 방금 만든 연수: 같은 담당자의 같은 날 연수가 있으면 묶기를 권합니다.
+  // 방금 만든 연수: 같은 날 연수가 있으면(누가 열었든) 묶기를 권합니다.
   function suggestBundle(s) {
-    if (!s.ownerId) return;
     var id = s.id;
-    Api.call('sessions.list', isMaster() ? {} : { owner: s.ownerId }).then(function (list) {
-      var same = list.filter(function (x) { return x.id !== id && x.ownerId === s.ownerId && x.date === s.date; });
+    Api.call('sessions.peers', {}).then(function (list) {
+      var same = list.filter(function (x) { return x.id !== id && x.date === s.date; });
       var el = app.querySelector('#cr-bundle');
       if (!same.length || !el || !A.board || A.board.id !== id) return;
-      el.innerHTML = '같은 담당자의 같은 날 연수가 ' + same.length + '개 더 있습니다. QR 하나로 묶으면 선생님들이 한 번에 서명할 수 있습니다. ' +
+      el.innerHTML = '같은 날 연수가 ' + same.length + '개 더 있습니다. QR 하나로 묶으면 선생님들이 한 번에 서명할 수 있습니다. ' +
         '<button type="button" class="btn btn-secondary btn-small" data-act="link">QR 묶기</button>';
       el.hidden = false;
     }).catch(function () { /* 권하지 못해도 괜찮습니다 */ });
@@ -5450,7 +5452,8 @@ var qrcode = function() {
     var M = boardModel();
     var ok = await Y.confirmBox({
       title: '연수를 삭제할까요?',
-      body: '‘' + s.title + '’ 연수와 서명 ' + M.signed + '개가 모두 지워지고, 이 연수의 QR도 더 이상 열리지 않습니다. ' +
+      body: (s.manager ? '담당 ' + s.manager + ' 선생님의 연수입니다. ' : '') +
+        '‘' + s.title + '’ 연수와 서명 ' + M.signed + '개가 모두 지워지고, 이 연수의 QR도 더 이상 열리지 않습니다. ' +
         (bundleOf(s) ? 'QR 묶음에서도 빠집니다(다른 연수는 그대로). ' : '') + '지운 뒤에는 되돌릴 수 없습니다.',
       ok: '연수 삭제', kind: 'danger'
     });
@@ -5654,20 +5657,28 @@ var qrcode = function() {
     });
   }
 
-  /* ---------- QR 묶기: 같은 담당자의 연수를 골라 QR 하나로 (날짜 상관없음) ---------- */
+  /* ---------- QR 묶기: 연수를 골라 QR 하나로 (담당자·날짜 상관없음) ---------- */
+  function dayNum(d) { var p = String(d || '').split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; }
   function openLink() {
     var s = A.board.s, id = s.id;
-    if (!s.ownerId) { Y.toast('담당자가 정해지지 않은 연수는 묶을 수 없습니다. [연수 수정]에서 담당자를 먼저 정해 주세요.'); return; }
     var gs = bundleOf(s), inGroup = {};
     (gs || []).forEach(function (x) { inGroup[x.id] = true; });
     var loaded = false;
     var actions = [{ label: '취소' }];
-    if (gs) actions.push({
-      label: '묶음 풀기', kind: 'secondary', busy: '푸는 중…', onClick: async function () {
-        await saveLink(id, { dissolve: true });
-        Y.toast('묶음을 풀었습니다. 연수마다 따로 QR을 쓰면 됩니다.');
-      }
-    });
+    if (gs) {
+      actions.push({
+        label: '이 연수만 빼기', kind: 'secondary', busy: '빼는 중…', onClick: async function () {
+          await saveLink(id, { ids: [] });
+          Y.toast('이 연수를 묶음에서 뺐습니다.' + (gs.length > 2 ? ' 나머지 연수는 묶음 QR로 계속 서명받습니다.' : ' 남은 연수가 하나뿐이라 묶음이 풀렸습니다.'));
+        }
+      });
+      actions.push({
+        label: '묶음 풀기', kind: 'secondary', busy: '푸는 중…', onClick: async function () {
+          await saveLink(id, { dissolve: true });
+          Y.toast('묶음을 풀었습니다. 연수마다 따로 QR을 쓰면 됩니다.');
+        }
+      });
+    }
     actions.push({
       label: '저장', kind: 'primary', busy: '저장하는 중…', onClick: async function (m) {
         if (!loaded) throw new Error('연수 목록을 불러오는 중입니다. 잠시 후 다시 눌러 주세요.');
@@ -5681,24 +5692,41 @@ var qrcode = function() {
     Y.modal({
       title: gs ? '묶음 고치기' : 'QR 묶기', wide: true,
       html: '<p style="margin-bottom:6px">고른 연수를 QR 하나로 서명받습니다. 선생님들은 QR을 찍은 뒤 서명할 연수를 골라 한 번에 서명합니다.</p>' +
-        '<p class="help" style="margin-bottom:12px">같은 담당자' + (s.manager ? '(' + esc(s.manager) + ')' : '') + '의 연수만 묶을 수 있습니다. 시간이 떨어진 연수(오전·오후)는 따로 두세요.</p>' +
+        '<p class="help" style="margin-bottom:12px">연 선생님과 상관없이 묶을 수 있습니다. 다른 선생님이 연 연수를 묶을 때는 미리 말씀해 주세요. 시간이 떨어진 연수(오전·오후)는 따로 두세요.' +
+        (gs ? ' [이 연수만 빼기]는 이 연수만, [묶음 풀기]는 묶음 전체를 풉니다.' : '') + '</p>' +
         '<div class="pick-list link-list" id="lk-list"><p class="help" style="padding:10px 4px">연수 목록을 불러오는 중…</p></div>',
       onOpen: function (m) {
-        Api.call('sessions.list', isMaster() ? {} : { owner: s.ownerId }).then(function (list) {
+        Api.call('sessions.peers', {}).then(function (list) {
           var box = m.el.querySelector('#lk-list');
           if (!box) return;
-          var others = list.filter(function (x) { return x.id !== id && x.ownerId === s.ownerId; });
-          var same = others.filter(function (x) { return x.date === s.date; }).sort(function (a, b) { return (a.start || '').localeCompare(b.start || ''); });
-          var rest = others.filter(function (x) { return x.date !== s.date; });
+          var others = list.filter(function (x) { return x.id !== id; });
+          function mine(x) { return !!s.ownerId && x.ownerId === s.ownerId; }
+          var same = others.filter(function (x) { return x.date === s.date; }).sort(function (a, b) { return (a.start || '99:99').localeCompare(b.start || '99:99'); });
+          var restMine = others.filter(function (x) { return x.date !== s.date && mine(x); });
+          var base = dayNum(s.date);   // 다른 선생님 연수는 날짜가 가까운 것부터
+          var restOther = others.filter(function (x) { return x.date !== s.date && !mine(x); })
+            .sort(function (a, b) { return Math.abs(dayNum(a.date) - base) - Math.abs(dayNum(b.date) - base) || b.date.localeCompare(a.date); });
+          var showOther = restOther.some(function (x) { return inGroup[x.id]; });   // 이미 묶인 연수가 있으면 펼쳐 둠
           function row(x, self) {
+            var tag = self ? '<span class="tag">이 연수</span>' : x.group && !inGroup[x.id] ? '<span class="tag">다른 묶음에서 옮김</span>' : '';
+            var who = !self && !mine(x) && x.manager ? '<span class="lk-who">담당 ' + esc(x.manager) + '</span>' : '';
             return '<label class="pick-row link-row' + (self ? ' is-self' : '') + '"><input type="checkbox"' + (self ? ' checked disabled' : ' data-sid="' + esc(x.id) + '"' + (inGroup[x.id] ? ' checked' : '')) + '>' +
-              '<span class="num lk-when">' + esc(bundleWhen(x, true) || fmt.dateK(x.date)) + '</span><b class="doc">' + esc(x.title) + '</b>' +
-              (self ? '<span class="tag">이 연수</span>' : x.group && !inGroup[x.id] ? '<span class="tag">다른 묶음에서 옮김</span>' : '') + '</label>';
+              '<span class="num lk-when">' + esc(bundleWhen(x, true) || fmt.dateK(x.date)) + '</span><b class="doc">' + esc(x.title) + '</b>' + who + tag + '</label>';
           }
+          function rows(xs) { return xs.map(function (x) { return row(x); }).join(''); }
           box.innerHTML = row(s, true) +
-            (same.length ? '<div class="todo-group">같은 날 연수</div>' + same.map(function (x) { return row(x); }).join('') : '') +
-            (rest.length ? '<div class="todo-group">다른 날 연수</div>' + rest.map(function (x) { return row(x); }).join('') : '') +
-            (others.length ? '' : '<p class="help" style="padding:10px 4px">이 담당자의 다른 연수가 없습니다. 연수를 더 만든 뒤 묶을 수 있습니다.</p>');
+            (same.length ? '<div class="todo-group">같은 날 연수</div>' + rows(same) : '') +
+            (restMine.length ? '<div class="todo-group">다른 날 연수 · 같은 담당자</div>' + rows(restMine) : '') +
+            (restOther.length ? (showOther ? '' : '<div class="lk-more"><button type="button" class="btn btn-quiet btn-small" data-lk-more>다른 선생님이 연 다른 날 연수 ' + restOther.length + '개 보기</button></div>') +
+              '<div id="lk-other"' + (showOther ? '' : ' hidden') + '><div class="todo-group">다른 날 연수 · 다른 담당자</div>' + rows(restOther) + '</div>' : '') +
+            (others.length ? '' : '<p class="help" style="padding:10px 4px">다른 연수가 없습니다. 연수를 더 만든 뒤 묶을 수 있습니다.</p>');
+          var more = box.querySelector('[data-lk-more]');
+          if (more) more.addEventListener('click', function () {
+            box.querySelector('#lk-other').hidden = false;
+            more.parentNode.remove();
+            var first = box.querySelector('#lk-other input');
+            if (first) first.focus();
+          });
           loaded = true;
         }).catch(function (e) {
           var box = m.el.querySelector('#lk-list');
@@ -6168,7 +6196,7 @@ var qrcode = function() {
   /* 총괄: 교직원 명단                                                   */
   /* ================================================================ */
   async function showStaff() {
-    if (!isMaster()) return authFrame({ code: 'AUTH_MASTER_UI', message: '교직원 명단은 총괄 바로가기로만 고칠 수 있습니다. 내 연수의 대상자는 연수 현황 화면에서 더하거나 빼고 고칠 수 있습니다.' });
+    if (!isMaster()) return authFrame({ code: 'AUTH_MASTER_UI', message: '교직원 명단은 총괄 바로가기로만 고칠 수 있습니다. 연수의 대상자는 연수 현황 화면에서 더하거나 빼고 고칠 수 있습니다.' });
     loadingFrame('staff');
     try { A.staff = (await staffList(true)).map(function (p) { return Object.assign({}, p); }); } catch (e) { return errorFrame(e, showStaff, 'staff'); }
     A.staffDirty = false;
